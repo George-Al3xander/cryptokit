@@ -1,0 +1,49 @@
+@startuml
+
+interface Cipher {
+    String encrypt(String plaintext)
+    String decrypt(String ciphertext)
+}
+
+interface Alphabet {
+    int size()
+    int indexOf(char c)
+    char get(int index)
+    boolean contains(char c)
+}
+
+class Caesar
+class Polybius
+class Vigenere
+
+Cipher <|.. Caesar
+Cipher <|.. Polybius
+Cipher <|.. Vigenere
+
+Caesar *-- Alphabet
+Polybius *-- Alphabet
+Vigenere *-- Alphabet
+
+
+class UkrainianAlphabet
+class EnglishAlphabet
+
+Alphabet <|.. UkrainianAlphabet
+Alphabet <|.. EnglishAlphabet
+
+
+class CipherFactory {
+    - Alphabet alphabet
+    Person(Alphabet alphabet) <<create>>
+    Cipher newCaesarCipher(int shift)
+    Cipher newPolybiusCipher(String key)
+    Cipher newVigenereCipher(String key)
+}
+
+CipherFactory ..> Alphabet
+
+CipherFactory ..> Caesar
+CipherFactory ..> Polybius
+CipherFactory ..> Vigenere
+
+@enduml
